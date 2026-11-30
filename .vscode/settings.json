@@ -1,0 +1,136 @@
+{
+  "workbench.colorTheme": "Light Modern",
+  "workbench.colorCustomizations": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#000000",
+    "editor.lineHighlightBackground": "#E8F2FE",
+    "editor.selectionBackground": "#B5D5FF",
+    "editor.inactiveSelectionBackground": "#D9E8FB",
+    "editor.wordHighlightBackground": "#D4D4D4AA",
+    "editor.wordHighlightStrongBackground": "#C2DCFFAA",
+    "editor.findMatchBackground": "#FFE082",
+    "editor.findMatchHighlightBackground": "#FFF3C4",
+    "editorGutter.background": "#F4F4F4",
+    "editorLineNumber.foreground": "#787878",
+    "editorLineNumber.activeForeground": "#000000",
+    "editorCursor.foreground": "#000000",
+    "editorIndentGuide.background1": "#E5E5E5",
+    "editorIndentGuide.activeBackground1": "#C0C0C0",
+    "editorBracketMatch.background": "#D6EBFF",
+    "editorBracketMatch.border": "#7AA8D6",
+    "sideBar.background": "#F3F3F3",
+    "sideBar.foreground": "#222222",
+    "sideBar.border": "#D4D4D4",
+    "sideBarSectionHeader.background": "#E6E6E6",
+    "sideBarSectionHeader.foreground": "#222222",
+    "activityBar.background": "#E6E6E6",
+    "activityBar.foreground": "#333333",
+    "activityBar.inactiveForeground": "#767676",
+    "activityBar.border": "#D4D4D4",
+    "titleBar.activeBackground": "#EAEAEA",
+    "titleBar.activeForeground": "#222222",
+    "titleBar.inactiveBackground": "#F3F3F3",
+    "titleBar.border": "#D4D4D4",
+    "editorGroupHeader.tabsBackground": "#ECECEC",
+    "editorGroupHeader.tabsBorder": "#D4D4D4",
+    "tab.activeBackground": "#FFFFFF",
+    "tab.activeForeground": "#000000",
+    "tab.activeBorderTop": "#3399FF",
+    "tab.inactiveBackground": "#ECECEC",
+    "tab.inactiveForeground": "#555555",
+    "tab.border": "#D4D4D4",
+    "panel.background": "#F8F8F8",
+    "panel.border": "#D4D4D4",
+    "statusBar.background": "#E6E6E6",
+    "statusBar.foreground": "#222222",
+    "statusBar.border": "#D4D4D4",
+    "list.activeSelectionBackground": "#CFE4FF",
+    "list.activeSelectionForeground": "#000000",
+    "list.inactiveSelectionBackground": "#E4E6F1",
+    "list.hoverBackground": "#EAEAEA",
+    "terminal.background": "#FFFFFF",
+    "terminal.foreground": "#000000"
+  },
+  "editor.tokenColorCustomizations": {
+    "comments": "#3F7F5F",
+    "strings": "#2A00FF",
+    "numbers": "#0000C0",
+    "textMateRules": [
+      {
+        "scope": [
+          "keyword",
+          "storage.type",
+          "storage.modifier",
+          "keyword.control"
+        ],
+        "settings": {
+          "foreground": "#7F0055",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "scope": [
+          "meta.preprocessor",
+          "keyword.control.directive",
+          "punctuation.definition.directive"
+        ],
+        "settings": {
+          "foreground": "#7F0055",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "scope": [
+          "comment.block.documentation",
+          "comment.block.javadoc"
+        ],
+        "settings": {
+          "foreground": "#3F5FBF"
+        }
+      },
+      {
+        "scope": [
+          "entity.name.function",
+          "support.function"
+        ],
+        "settings": {
+          "foreground": "#000000"
+        }
+      },
+      {
+        "scope": [
+          "entity.name.type",
+          "support.type",
+          "entity.name.class"
+        ],
+        "settings": {
+          "foreground": "#005032"
+        }
+      },
+      {
+        "scope": [
+          "constant.other.macro",
+          "entity.name.function.preprocessor",
+          "variable.other.enummember"
+        ],
+        "settings": {
+          "foreground": "#0000C0"
+        }
+      }
+    ]
+  },
+  "editor.multiCursorModifier": "alt",
+  "editor.definitionLinkOpensInPeek": false,
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "editor.gotoLocation.multipleDeclarations": "goto",
+  "editor.gotoLocation.multipleTypeDefinitions": "goto",
+  "editor.links": true,
+  "editor.hover.enabled": "on",
+  "editor.occurrencesHighlight": "singleFile",
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": false,
+  "C_Cpp.errorSquiggles": "enabled",
+  "coverage-gutters.coverageBaseDir": "MDK-ARM/LoRa_SIL",
+  "coverage-gutters.watchOnActivate": true
+}
+

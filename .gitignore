@@ -1,0 +1,35 @@
+# Keil MDK build outputs and per-user state
+MDK-ARM/LoRa_Debug/
+MDK-ARM/LoRa_Release/
+MDK-ARM/LoRa_PIL/
+MDK-ARM/LoRa_SIL/
+MDK-ARM/LoRa_HardwareTests/
+MDK-ARM/DebugConfig/
+MDK-ARM/*.uvguix.*
+MDK-ARM/*.cbuild-gen*.yml
+MDK-ARM/EventRecorderStub.scvd
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+*.d
+*.o
+*.dep
+*.lnp
+*.build_log.htm
+*.scvd
+
+# Python / SIL / HIL caches and local packages
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/.build/
+tests/.python/
+
+# OS / backup files
+Thumbs.db
+.DS_Store
+*.bak
+*.orig

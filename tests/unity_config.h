@@ -1,0 +1,10 @@
+#ifndef UNITY_CONFIG_H
+#define UNITY_CONFIG_H
+
+#define UNITY_EXCLUDE_FLOAT
+#define UNITY_EXCLUDE_DOUBLE
+#define UNITY_EXCLUDE_STDLIB_MALLOC
+#define UNITY_OUTPUT_CHAR(c) Sim_UnityPutchar(c)
+#define UNITY_OUTPUT_CHAR_HEADER_DECLARATION Sim_UnityPutchar(int ch)
+
+#endif

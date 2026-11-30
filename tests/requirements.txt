@@ -1,0 +1,5 @@
+unicorn==2.1.4
+pyelftools==0.32
+pytest>=8.0
+pyserial>=3.5
+cryptography>=42.0

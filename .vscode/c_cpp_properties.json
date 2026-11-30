@@ -1,0 +1,66 @@
+{
+  "configurations": [
+    {
+      "name": "STM32G0B1",
+      "compilerPath": "${env:LOCALAPPDATA}/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+      "compilerArgs": [
+        "--target=arm-arm-none-eabi",
+        "-mcpu=cortex-m0plus",
+        "-mthumb"
+      ],
+      "intelliSenseMode": "windows-clang-arm",
+      "includePath": [
+        "${workspaceFolder}/Core/Inc",
+        "${workspaceFolder}/App",
+        "${workspaceFolder}/App/Drivers",
+        "${workspaceFolder}/App/Protocol/At",
+        "${workspaceFolder}/App/Protocol/DebugUart",
+        "${workspaceFolder}/App/Protocol/Sx126x",
+        "${workspaceFolder}/App/Task",
+        "${workspaceFolder}/tests",
+        "${workspaceFolder}/MDK-ARM/RTE/CMSIS",
+        "${workspaceFolder}/MDK-ARM/RTE/_Debug",
+        "${workspaceFolder}/Drivers/STM32G0xx_HAL_Driver/Inc",
+        "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32G0xx/Include",
+        "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS/6.4.0/CMSIS/Core/Include",
+        "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include",
+        "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS-RTX/5.9.1/Include",
+        "${env:LOCALAPPDATA}/Arm/Packs/Arm-Packs/Unity/1.0.0/src"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/App",
+          "${workspaceFolder}/Core",
+          "${workspaceFolder}/Drivers",
+          "${workspaceFolder}/MDK-ARM/RTE/CMSIS",
+          "${workspaceFolder}/MDK-ARM/RTE/_Debug",
+          "${workspaceFolder}/tests",
+          "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS/6.4.0/CMSIS/Core/Include",
+          "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include",
+          "${env:LOCALAPPDATA}/Arm/Packs/ARM/CMSIS-RTX/5.9.1/Include",
+          "${env:LOCALAPPDATA}/Arm/Packs/Arm-Packs/Unity/1.0.0/src"
+        ],
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "defines": [
+        "STM32G0B1xx",
+        "USE_FULL_LL_DRIVER",
+        "CMSIS_device_header=\"stm32g0xx.h\"",
+        "USE_FULL_ASSERT=1U",
+        "HSE_VALUE=16000000",
+        "HSE_STARTUP_TIMEOUT=100",
+        "LSE_STARTUP_TIMEOUT=5000",
+        "LSE_VALUE=32768",
+        "EXTERNAL_CLOCK_VALUE=48000",
+        "HSI_VALUE=16000000",
+        "LSI_VALUE=32000",
+        "VDD_VALUE=3300",
+        "PREFETCH_ENABLE=1",
+        "INSTRUCTION_CACHE_ENABLE=1",
+        "DATA_CACHE_ENABLE=1"
+      ],
+      "cStandard": "c11"
+    }
+  ],
+  "version": 4
+}

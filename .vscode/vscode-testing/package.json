@@ -1,0 +1,13 @@
+{
+  "name": "lora-sil-testing",
+  "displayName": "LoRa SIL Testing",
+  "description": "Run the LoRa Keil SIL build and view its line coverage in VS Code Testing.",
+  "version": "0.1.0",
+  "publisher": "lora-dongle-local",
+  "engines": { "vscode": "^1.88.0" },
+  "categories": ["Testing"],
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:MDK-ARM/LoRa.uvprojx"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "files": ["extension.js", "README.md"]
+}

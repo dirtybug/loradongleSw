@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-vscode.cpptools",
+    "alphabotsec.vscode-eclipse-keybindings",
+    "ms-python.python",
+    "ms-vscode.powershell",
+    "ryanluker.vscode-coverage-gutters"
+  ]
+}
