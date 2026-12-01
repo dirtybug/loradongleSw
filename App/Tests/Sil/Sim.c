@@ -323,7 +323,7 @@ static void Sim_TestDebugUartProtocol(void)
     buf[n] = '\0';
     TEST_ASSERT_EQUAL_STRING("Hi LoRa A -42 123 2a BEEF 999 %", buf);
 
-    n = DebugUart_Format(buf, sizeof(buf), "%d", INT32_MIN);
+    n = DebugUart_Format(buf, sizeof(buf), "%d", (int)INT32_MIN);
     TEST_ASSERT_TRUE(n > 0 && (size_t)n < sizeof(buf));
     TEST_ASSERT_EQUAL_STRING("-2147483648", buf);
 

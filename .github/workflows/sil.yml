@@ -1,0 +1,71 @@
+name: SIL Tests (Arm Compiler 6)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sil:
+    name: Style, Layout, SIL (Arm Compiler 6 + Unicorn) & HIL Codecs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arm Compiler 6 (armclang/armlink 6.24)
+        uses: ARM-software/cmsis-actions/vcpkg@v1
+        with:
+          config: "./vcpkg-configuration.json"
+          vcpkg-downloads: "${{ github.workspace }}/.vcpkg/downloads"
+          cache: "-"
+
+      - name: Activate free Arm MDK Community license
+        uses: ARM-software/cmsis-actions/armlm@v1
+
+      - name: Verify Arm Compiler 6 version
+        run: armclang --version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "tests/requirements.txt"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install --disable-pip-version-check -r tests/requirements.txt
+
+      - name: Fetch CMSIS 6.4.0 RTOS2 headers and Unity 2.6.1
+        run: |
+          git clone --depth 1 --branch v6.4.0 https://github.com/ARM-software/CMSIS_6.git /tmp/CMSIS_6
+          git clone --depth 1 --branch v2.6.1 https://github.com/ThrowTheSwitch/Unity.git /tmp/Unity
+
+      - name: Check LoRa C11 coding standard
+        run: python3 tools/check_style.py .
+
+      - name: Check Keil/App project layout
+        run: python3 tools/find_unused.py . --app-only --strict
+
+      - name: Build and run SIL tests in Unicorn (Arm Compiler 6 + Cortex-M0+)
+        run: |
+          python3 tests/run_sil_ac6.py \
+            --rtos-include /tmp/CMSIS_6/CMSIS/RTOS2/Include \
+            --unity-include /tmp/Unity/src
+
+      - name: Run HIL MeshCore/Meshtastic crypto & codec unit tests
+        run: python3 -m pytest -v -o cache_dir=tests/.build/.pytest_cache tests/hil -k "roundtrip"
+
+      - name: Upload SIL test results and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lora-sil-results
+          path: |
+            tests/.build/SIL/LoRa_SIL.axf
+            tests/.build/SIL/lcov.info
+            tests/.build/SIL/unity-results.json
+          if-no-files-found: ignore

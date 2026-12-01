@@ -343,9 +343,6 @@ void IrqSim_RunTests(void)
     RUN_TEST(IrqSim_TestSpiEnumControls);
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunused-parameter"
-
 uint32_t osThreadFlagsSet(osThreadId_t id, uint32_t flags)
 {
     uintptr_t idx = (uintptr_t)id;
@@ -359,6 +356,7 @@ uint32_t osThreadFlagsSet(osThreadId_t id, uint32_t flags)
 osMessageQueueId_t osMessageQueueNew(uint32_t count, uint32_t size,
                                      const osMessageQueueAttr_t *attr)
 {
+    (void)attr;
     if ((s_irq.queue_used >= IRQ_SIM_MAX_QUEUES) ||
         (count == 0U) || (count > IRQ_SIM_QUEUE_SLOTS) || (size > IRQ_SIM_MAX_MSG)) {
         return NULL;
@@ -373,6 +371,8 @@ osMessageQueueId_t osMessageQueueNew(uint32_t count, uint32_t size,
 osStatus_t osMessageQueuePut(osMessageQueueId_t id, const void *message, uint8_t priority,
                              uint32_t timeout)
 {
+    (void)priority;
+    (void)timeout;
     sim_queue_t *q = (sim_queue_t *)id;
     if ((q == NULL) || (message == NULL) || (q->count >= q->capacity)) {
         return osErrorResource;
@@ -386,6 +386,8 @@ osStatus_t osMessageQueuePut(osMessageQueueId_t id, const void *message, uint8_t
 osStatus_t osMessageQueueGet(osMessageQueueId_t id, void *message, uint8_t *priority,
                              uint32_t timeout)
 {
+    (void)priority;
+    (void)timeout;
     sim_queue_t *q = (sim_queue_t *)id;
     if ((q == NULL) || (message == NULL) || (q->count == 0U)) {
         return osErrorResource;
@@ -399,16 +401,26 @@ osStatus_t osMessageQueueGet(osMessageQueueId_t id, void *message, uint8_t *prio
 uint32_t osMessageQueueGetCount(osMessageQueueId_t id)
 {
     sim_queue_t *q = (sim_queue_t *)id;
-    return q != NULL ? q->count : 0U;
+    if (q != NULL) {
+        return q->count;
+    }
+    return 0U;
 }
 
-osStatus_t osMessageQueueDelete(osMessageQueueId_t id) { return osOK; }
+osStatus_t osMessageQueueDelete(osMessageQueueId_t id)
+{
+    (void)id;
+    return osOK;
+}
 
 osThreadId_t osThreadGetId(void) { return NULL; }
 
 osThreadId_t osThreadNew(osThreadFunc_t fn, void *argument,
                          const osThreadAttr_t *attr)
 {
+    (void)fn;
+    (void)argument;
+    (void)attr;
     if (s_irq.thread_used >= IRQ_SIM_MAX_QUEUES) {
         return NULL;
     }
@@ -417,5 +429,3 @@ osThreadId_t osThreadNew(osThreadFunc_t fn, void *argument,
 
 osKernelState_t osKernelGetState(void) { return osKernelInactive; }
 void SpiIo_Init(spi_radio_id_t radio, void (*on_event)(io_event_t event)) { (void)radio; (void)on_event; }
-
-#pragma clang diagnostic pop
